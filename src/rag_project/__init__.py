@@ -1,14 +1,26 @@
-"""Reusable RAG learning utilities for this project."""
+"""TechCorp RAG: ingestion, hybrid retrieval, grounded generation and evaluation.
 
-from .config import DEFAULT_CHUNK_SIZE, DEFAULT_HANDBOOK_PATH, EMBEDDING_MODEL
-from .data_loader import load_document_text, sliding_window_chunks
-from .rag_pipeline import TechCorpRAGPipeline
+Heavy dependencies (torch, chromadb) are imported lazily, so importing the
+package stays fast.
+"""
 
-__all__ = [
-    "TechCorpRAGPipeline",
-    "DEFAULT_CHUNK_SIZE",
-    "DEFAULT_HANDBOOK_PATH",
-    "EMBEDDING_MODEL",
-    "load_document_text",
-    "sliding_window_chunks",
-]
+from typing import TYPE_CHECKING
+
+__version__ = "0.2.0"
+__all__ = ["RAGPipeline", "Settings", "get_settings"]
+
+if TYPE_CHECKING:
+    from .config import Settings, get_settings
+    from .pipeline import RAGPipeline
+
+
+def __getattr__(name: str):
+    if name == "RAGPipeline":
+        from .pipeline import RAGPipeline
+
+        return RAGPipeline
+    if name in ("Settings", "get_settings"):
+        from . import config
+
+        return getattr(config, name)
+    raise AttributeError(name)

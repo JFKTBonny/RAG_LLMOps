@@ -1,0 +1,14 @@
+# Local-dev override: run only the API container and use the Ollama already
+# installed on this machine (no second model download).
+#
+#   docker compose -f docker-compose.yml -f docker-compose.host-ollama.yml up --build api
+#
+# Host networking lets the container reach Ollama on localhost:11434, where it
+# listens by default. (Linux only; on macOS/Windows use host.docker.internal.)
+services:
+  api:
+    network_mode: host
+    environment:
+      RAG_OLLAMA_HOST: http://localhost:11434
+    depends_on: !reset {}
+    ports: !reset []

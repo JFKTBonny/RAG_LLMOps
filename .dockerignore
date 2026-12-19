@@ -1,0 +1,10 @@
+.git
+.venv*
+venv
+.chroma
+eval/reports
+**/__pycache__
+*.egg-info
+.env
+.pytest_cache
+.ruff_cache

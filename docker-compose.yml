@@ -1,0 +1,42 @@
+# Full local stack: Ollama + model download + RAG API.
+#   docker compose up --build
+#   curl -s localhost:8000/ask -H 'content-type: application/json' -d '{"question":"How many vacation days?"}'
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # One-shot job: pulls the LLM into the shared volume, then exits.
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${RAG_LLM_MODEL:-llama3.2}"]
+    restart: "no"
+
+  api:
+    build: .
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
+    environment:
+      RAG_OLLAMA_HOST: http://ollama:11434
+      RAG_LLM_MODEL: ${RAG_LLM_MODEL:-llama3.2}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data:ro   # edit documents without rebuilding; restart re-ingests changes
+      - chroma:/app/.chroma   # index survives container restarts
+
+volumes:
+  ollama:
+  chroma:

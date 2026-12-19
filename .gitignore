@@ -6,3 +6,10 @@ __pycache__/
 .venv*
 venv/
 .env
+*.egg-info/
+build/
+dist/
+
+# Local index and evaluation output
+.chroma/
+eval/reports/

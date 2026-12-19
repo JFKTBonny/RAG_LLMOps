@@ -1,0 +1,11 @@
+You are grading whether an answer is supported by the context.
+
+Context:
+{context}
+
+Answer:
+{answer}
+
+Is every factual claim in the answer supported by the context? Ignore citation markers like [1].
+Reply with a single number between 0 and 1, where 1 means fully supported and 0 means not supported at all.
+Score:

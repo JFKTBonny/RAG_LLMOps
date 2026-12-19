@@ -1,0 +1,22 @@
+# Golden evaluation set. One JSON object per line; lines starting with # are ignored.
+# must_contain: text a relevant chunk must include (checks retrieval)
+# answer_keywords: text the generated answer must include (checks generation)
+{"id": "onboarding-duration", "question": "How long does onboarding take?", "expected_source": "company_handbook.txt", "must_contain": ["first 3 days"], "answer_keywords": ["3"]}
+{"id": "vacation-days", "question": "How many vacation days do employees get per year?", "expected_source": "company_handbook.txt", "must_contain": ["20 days of paid vacation"], "answer_keywords": ["20"]}
+{"id": "vacation-carryover", "question": "Can I carry over unused vacation days?", "expected_source": "company_handbook.txt", "must_contain": ["carried over"], "answer_keywords": ["5"]}
+{"id": "parental-leave", "question": "How long is parental leave for primary caregivers?", "expected_source": "company_handbook.txt", "must_contain": ["16 weeks"], "answer_keywords": ["16 weeks"]}
+{"id": "remote-days", "question": "How many days a week can I work from home?", "expected_source": "company_handbook.txt", "must_contain": ["3 days per week"], "answer_keywords": ["3"]}
+{"id": "core-hours", "question": "What are the core hours when working remotely?", "expected_source": "company_handbook.txt", "must_contain": ["10am to 3pm"], "answer_keywords": ["10"]}
+{"id": "learning-budget", "question": "What is the annual learning and development budget?", "expected_source": "company_handbook.txt", "must_contain": ["$1000"], "answer_keywords": ["1000"]}
+{"id": "401k-match", "question": "How much does the company match on the 401k plan?", "expected_source": "company_handbook.txt", "must_contain": ["matching up to 5%"], "answer_keywords": ["5%"]}
+{"id": "password-policy", "question": "What are the password requirements?", "expected_source": "company_handbook.txt", "must_contain": ["12 characters"], "answer_keywords": ["12"]}
+{"id": "review-schedule", "question": "When do performance reviews happen?", "expected_source": "company_handbook.txt", "must_contain": ["June and December"], "answer_keywords": ["June", "December"]}
+{"id": "standup-time", "question": "What time is the daily standup and how long should it last?", "expected_source": "sdlc_handbook.txt", "must_contain": ["9am"], "answer_keywords": ["9", "15"]}
+{"id": "deploy-window", "question": "When are production deployments allowed?", "expected_source": "sdlc_handbook.txt", "must_contain": ["Tuesday and Thursday"], "answer_keywords": ["Tuesday", "Thursday"]}
+{"id": "p1-response", "question": "How fast must a P1 incident be responded to?", "expected_source": "sdlc_handbook.txt", "must_contain": ["15 minutes around the clock"], "answer_keywords": ["15 minutes"]}
+{"id": "commit-format", "question": "What format should commit messages follow?", "expected_source": "sdlc_handbook.txt", "must_contain": ["conventional commits"], "answer_keywords": ["conventional"]}
+{"id": "postmortem-deadline", "question": "When must a post mortem be completed after a P1 incident?", "expected_source": "sdlc_handbook.txt", "must_contain": ["48 hours of resolving"], "answer_keywords": ["48"]}
+{"id": "large-pr", "question": "What should I do with a pull request over 400 lines?", "expected_source": "sdlc_handbook.txt", "must_contain": ["400 lines"], "answer_keywords": ["smaller"]}
+{"id": "unanswerable-exit-interview", "question": "What is the exit interview process?", "answerable": false}
+{"id": "unanswerable-ceo", "question": "Who is the CEO of TechCorp?", "answerable": false}
+{"id": "unanswerable-parking", "question": "Is there free parking at the office?", "answerable": false}

@@ -4,14 +4,51 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rag-mlops-learning"
-version = "0.1.0"
+version = "0.2.0"
 description = "Hands-on RAG learning project with embeddings, retrieval, reranking, and evaluation"
 readme = "README.md"
 requires-python = ">=3.10"
-authors = [{ name = "Copilot" }]
+authors = [{ name = "JFKTBonny" }]
+dependencies = [
+    "sentence-transformers>=5.0.0",
+    "chromadb>=1.0.0",
+    "rank-bm25>=0.2.2",
+    "numpy>=1.26.0",
+    "pypdf>=5.0.0",
+    "ollama>=0.4.0",
+    "pydantic-settings>=2.4",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27", "ruff>=0.6"]
+
+[project.scripts]
+rag = "rag_project.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+rag_project = ["prompts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+# The numbered lesson scripts are tutorial code, kept as written.
+extend-exclude = ["rag_0*.py", "test_embeddings.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI dependency injection uses Depends(...) as a default value by design.
+extend-immutable-calls = ["fastapi.Depends"]

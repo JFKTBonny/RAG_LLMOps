@@ -1,10 +1,14 @@
 # rag_03_chunking_strategies.py — Splitting real documents intelligently
 
+from pathlib import Path
+
 from pypdf import PdfReader
+
+PDF_PATH = Path(__file__).resolve().parent / "data" / "company_doc.pdf"
 
 # ── 1. LOAD THE PDF ───────────────────────────────────────────────────────
 print("Loading PDF...")
-reader = PdfReader("company_doc.pdf")
+reader = PdfReader(PDF_PATH)
 
 # Extract all text from every page
 full_text = ""
